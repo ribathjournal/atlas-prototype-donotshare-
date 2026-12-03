@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atlas Sejarah Islam — Prototipe (Copy)</title>
+<title>Atlas Sejarah Islam</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c140c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Atlas Islam">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
@@ -551,8 +559,8 @@ html[dir=rtl] .src a:after{content:" ↖"}
   <p data-i18n-h="aboutP6"><b>Catatan penting:</b> batas wilayah adalah rekonstruksi dan punya celah. Kisah-kisah dan pertanyaan renungan adalah draf yang perlu ditinjau editor sebelum terbit.</p>
 </div></div>
 <div class="toast" id="toast"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson.min.js"></script>
 <script src="names.js"></script>
 <script src="stories.js"></script>
 <script src="odysseys2.js"></script>
@@ -2056,5 +2064,6 @@ Promise.all([fetch("land-50m.json").then(r=>r.json()),fetch("polities.json").the
 }).catch(err=>{$("loading").innerHTML="<div><b>"+T("loadFail")+"</b>"+esc(err.message)+"</div>";});
 })();
 </script>
+<script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
